@@ -50,7 +50,7 @@ use App\Http\Controllers\HorarioEmpleadoController;
 use App\Http\Controllers\PermisoEmpleadoController;
 use App\Http\Controllers\VacacionEmpleadoController;
 use App\Http\Controllers\HistorialLaboralController;
-
+use App\Http\Controllers\SupersetController;
 
 
 Route::prefix('personal')->group(function () {
@@ -494,3 +494,5 @@ Route::put(
     '/reporte-habitacion/{id}/status',
     [ReporteHabitacionController::class, 'actualizarStatus']
 );
+
+Route::get('/superset/guest-token', [SupersetController::class, 'guestToken']);
