@@ -12,6 +12,7 @@ class RecetaDetalle extends Model
 protected $fillable = [
     'receta_id',
     'medicamento_id',
+    'cantidad',
     'dosis',
     'frecuencia',
     'duracion',

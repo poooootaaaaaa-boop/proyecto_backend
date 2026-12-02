@@ -79,5 +79,14 @@ class MedicamentosSeeder extends Seeder
     ['id' => 64, 'nombre' => 'Loratadina 250mg', 'sustancia_activa' => 'culpa', 'concentracion' => '100', 'unidad' => 'mg', 'presentacion' => 'Tabletas', 'cantidad_presentacion' => 13, 'requiere_receta' => 0, 'descripcion_general' => 'Sit eos delectus temporibus molestias aut voluptas.', 'imagen_url' => null, 'categoria_id' => null],
 ]);
 
+        DB::table('medicamentos')->whereNull('codigo_interno')->orderBy('id')->chunkById(500, function ($medicamentos) {
+            foreach ($medicamentos as $medicamento) {
+                DB::table('medicamentos')
+                    ->where('id', $medicamento->id)
+                    ->whereNull('codigo_interno')
+                    ->update(['codigo_interno' => 'PROD' . str_pad((string) $medicamento->id, 3, '0', STR_PAD_LEFT)]);
+            }
+        });
+
     }
 }

@@ -260,7 +260,7 @@ break;
 public function index()
 {
     return response()->json(
-        \App\Models\Medicamento::select('id', 'nombre')->get()
+        \App\Models\Medicamento::select('id', 'nombre', 'codigo_interno')->get()
     );
 } 
 }

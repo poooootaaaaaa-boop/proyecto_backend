@@ -29,7 +29,7 @@ class PlanesController extends Controller
             return response()->json(['error' => 'Plan no encontrado'], 404);
         }
 
-        Stripe::setApiKey(env('STRIPE_SECRET'));
+        Stripe::setApiKey(config('services.stripe.secret'));
 
         try {
             $paymentIntent = PaymentIntent::create([

@@ -75,6 +75,11 @@ class RecetasSeeder extends Seeder
             ['id' => 61, 'consulta_id' => null, 'doctor_id' => 1, 'paciente_id' => 10, 'farmacia_id' => null, 'estado' => 'pendiente', 'creado_en' => '2026-10-17 04:56:13'],
         ];
 
+        foreach ($rows as &$row) {
+            $row['folio'] = 'REC-' . str_pad((string) $row['id'], 6, '0', STR_PAD_LEFT);
+        }
+        unset($row);
+
         foreach (array_chunk($rows, 50) as $chunk) {
             DB::table('recetas')->insert($chunk);
         }

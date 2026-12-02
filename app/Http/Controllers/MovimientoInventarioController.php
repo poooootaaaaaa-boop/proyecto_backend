@@ -179,7 +179,7 @@ class MovimientoInventarioController extends Controller
     // =====================================
     public function medicamentos()
     {
-        $medicamentos = Medicamento::select('id', 'nombre')->get();
+        $medicamentos = Medicamento::select('id', 'nombre', 'codigo_interno')->get();
         return response()->json($medicamentos);
     }
 

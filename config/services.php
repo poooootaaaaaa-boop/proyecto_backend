@@ -41,5 +41,13 @@ return [
         'success_url' => env('STRIPE_SUCCESS_URL', 'http://localhost:3000/success'),
         'cancel_url' => env('STRIPE_CANCEL_URL', 'http://localhost:3000/cancel'),
     ],
+    'recetas_api' => [
+        'url' => env('RECETAS_API_URL', 'http://100.109.91.17/api/v1/recetas'),
+        'token' => env('RECETAS_DEMO_TOKEN'),
+    ],
+    'almacen_api' => [
+        'url' => env('ALMACEN_API_URL', 'http://100.109.91.17/api/v1/medicamentos'),
+        'token' => env('RECETAS_DEMO_TOKEN'),
+    ],
 
 ];

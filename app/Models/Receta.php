@@ -17,9 +17,20 @@ protected $fillable = [
     'doctor_id',
     'paciente_id',
     'farmacia_id',
+    'folio',
     'estado',
     'creado_en'
 ];
+
+    protected static function booted(): void
+    {
+        static::created(function (self $receta): void {
+            if (empty($receta->folio)) {
+                $receta->folio = 'REC-' . str_pad((string) $receta->id, 6, '0', STR_PAD_LEFT);
+                $receta->saveQuietly();
+            }
+        });
+    }
 
     public function detalles()
     {

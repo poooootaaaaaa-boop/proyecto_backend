@@ -18,6 +18,7 @@ use App\Http\Controllers\AltaPacienteController;
 use App\Http\Controllers\ConsultaController;
 use App\Http\Controllers\DashboardFarmaciaController;
 use App\Http\Controllers\RecetaController;
+use App\Http\Controllers\AlmacenController;
 use App\Http\Controllers\CitaController;
 use App\Http\Controllers\UsuarioController;
 use App\Http\Controllers\NotificacionesController;
@@ -276,7 +277,14 @@ Route::post('/pagos-doctores', [PagoDoctorController::class, 'store']);
 /*Nuevo*/ 
 
 
+Route::get('/recetas/clinica/catalogos', [RecetaController::class, 'catalogosClinica']);
+Route::get('/recetas/clinica/stats', [RecetaController::class, 'statsClinica']);
+Route::get('/recetas/clinica', [RecetaController::class, 'todasClinica']);
+Route::post('/recetas/clinica', [RecetaController::class, 'enviarReceta']);
+Route::post('/recetas/{id}/reenviar-externo', [RecetaController::class, 'reenviarExterno']);
 Route::put('/recetas/{id}', [RecetaController::class, 'actualizarEstado']);
+Route::get('/almacen/medicamentos', [AlmacenController::class, 'index']);
+Route::post('/almacen/medicamentos/importar', [AlmacenController::class, 'importar']);
 Route::get('/farmacia/recetas-hoy', [DashboardFarmaciaController::class, 'recetasHoy']);
 
 Route::get('/recetas/paciente/{id}', [ConsultaController::class, 'recetasPorPaciente']);
