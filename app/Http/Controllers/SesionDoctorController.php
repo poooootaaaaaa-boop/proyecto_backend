@@ -51,6 +51,8 @@ class SesionDoctorController extends Controller
                 'usuario:id,nombre,correo,foto_url',
                 'doctor:id,usuario_id,especialidad_id',
                 'doctor.especialidad:id,nombre',
+                'doctor.consultorios.consultorio',
+                'doctor.horarios.consultorio',
             ]);
 
         $estadisticas = $this->estadisticas(clone $consulta);
@@ -102,6 +104,31 @@ class SesionDoctorController extends Controller
             ? abs((int) $sesion->inicio_sesion->diffInSeconds($sesion->fin_sesion))
             : null;
 
+        $consultoriosDc = ($sesion->doctor?->consultorios ?? collect())
+            ->filter(fn ($dc) => $dc->consultorio)
+            ->map(fn ($dc) => [
+                'id' => $dc->consultorio->id,
+                'nombre' => $dc->consultorio->nombre,
+                'numero' => $dc->consultorio->numero,
+                'piso' => $dc->consultorio->piso,
+                'activo' => (bool) $dc->activo,
+            ]);
+
+        $consultoriosHorarios = ($sesion->doctor?->horarios ?? collect())
+            ->filter(fn ($h) => $h->consultorio)
+            ->map(fn ($h) => [
+                'id' => $h->consultorio->id,
+                'nombre' => $h->consultorio->nombre,
+                'numero' => $h->consultorio->numero,
+                'piso' => $h->consultorio->piso,
+                'activo' => (bool) $h->activo,
+            ]);
+
+        $todosConsultorios = $consultoriosDc->concat($consultoriosHorarios)->unique('id')->values();
+        $activos = $todosConsultorios->where('activo', true)->values();
+        $consultoriosFinal = $activos->isNotEmpty() ? $activos : $todosConsultorios;
+        $consultorioNombre = $consultoriosFinal->pluck('nombre')->filter()->join(', ') ?: null;
+
         return [
             'id' => $sesion->id,
             'estado' => $sesion->estado,
@@ -116,6 +143,8 @@ class SesionDoctorController extends Controller
                 'correo' => $sesion->usuario?->correo,
                 'foto_url' => $sesion->usuario?->foto_url,
                 'especialidad' => $sesion->doctor?->especialidad?->nombre,
+                'consultorios' => $consultoriosFinal->all(),
+                'consultorio_nombre' => $consultorioNombre,
             ],
         ];
     }
