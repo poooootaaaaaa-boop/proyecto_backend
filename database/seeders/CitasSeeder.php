@@ -8,7 +8,8 @@ use Illuminate\Support\Facades\DB;
 class CitasSeeder extends Seeder
 {
     /**
-     * Datos de la tabla `citas` (92 registros).
+     * Datos de la tabla `citas` (96 registros).
+     * Regenerado desde clinicam.sql.
      */
     public function run(): void
     {
@@ -105,6 +106,10 @@ class CitasSeeder extends Seeder
             ['id' => 90, 'doctor_id' => 30, 'paciente_id' => 10, 'clinica_id' => 1, 'fecha_inicio' => '2026-11-13 08:00:00', 'fecha_fin' => '2026-11-13 08:30:00', 'estado' => 'pendiente', 'motivo' => 'SEGUIMIENTO DE HOSPITALIZACIÓN - ijijij', 'creado_en' => '2026-11-13 05:00:14'],
             ['id' => 91, 'doctor_id' => 30, 'paciente_id' => 10, 'clinica_id' => 1, 'fecha_inicio' => '2026-11-28 09:07:00', 'fecha_fin' => '2026-11-28 09:37:00', 'estado' => 'pendiente', 'motivo' => 'SEGUIMIENTO DE HOSPITALIZACIÓN - jijij', 'creado_en' => '2026-11-13 05:03:51'],
             ['id' => 92, 'doctor_id' => 30, 'paciente_id' => 1, 'clinica_id' => 1, 'fecha_inicio' => '2026-11-13 05:28:00', 'fecha_fin' => '2026-11-13 05:58:00', 'estado' => 'pendiente', 'motivo' => 'SEGUIMIENTO DE HOSPITALIZACIÓN - ijijij', 'creado_en' => '2026-11-13 06:26:13'],
+            ['id' => 93, 'doctor_id' => 1, 'paciente_id' => 106, 'clinica_id' => null, 'fecha_inicio' => '2026-11-27 15:18:19', 'fecha_fin' => '2026-11-27 09:46:52', 'estado' => 'pendiente', 'motivo' => 'RUTINA - seguimiento', 'creado_en' => null],
+            ['id' => 94, 'doctor_id' => 28, 'paciente_id' => 109, 'clinica_id' => null, 'fecha_inicio' => '2026-11-27 15:41:13', 'fecha_fin' => '2026-11-27 10:10:55', 'estado' => 'pendiente', 'motivo' => 'RUTINA - Dolor abdominal', 'creado_en' => null],
+            ['id' => 95, 'doctor_id' => 28, 'paciente_id' => 107, 'clinica_id' => null, 'fecha_inicio' => '2026-12-01 17:14:12', 'fecha_fin' => '2026-12-01 11:43:56', 'estado' => 'completada', 'motivo' => 'RUTINA - 999999', 'creado_en' => null],
+            ['id' => 96, 'doctor_id' => 28, 'paciente_id' => 109, 'clinica_id' => null, 'fecha_inicio' => '2026-12-02 16:54:01', 'fecha_fin' => '2026-12-02 11:23:48', 'estado' => 'pendiente', 'motivo' => 'RUTINA - uiiuui', 'creado_en' => null],
         ];
 
         foreach (array_chunk($rows, 50) as $chunk) {

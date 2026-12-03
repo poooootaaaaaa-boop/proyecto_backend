@@ -8,7 +8,8 @@ use Illuminate\Support\Facades\DB;
 class ConsultasSeeder extends Seeder
 {
     /**
-     * Datos de la tabla `consultas` (32 registros).
+     * Datos de la tabla `consultas` (33 registros).
+     * Regenerado desde clinicam.sql.
      */
     public function run(): void
     {
@@ -45,6 +46,7 @@ class ConsultasSeeder extends Seeder
             ['id' => 33, 'cita_id' => 85, 'doctor_id' => 28, 'paciente_id' => 107, 'motivo' => 'CITA NORMAL', 'sintomas' => 'DOLOR DE PANSA', 'diagnostico' => 'DOLOR DE PANSA', 'notas_clinicas' => 'NIN GUNA', 'examen' => 'NADA', 'fecha_tratamiento' => null, 'created_at' => '2026-07-28 04:24:03', 'updated_at' => '2026-07-28 04:24:03'],
             ['id' => 34, 'cita_id' => 86, 'doctor_id' => 28, 'paciente_id' => 108, 'motivo' => 'dolor', 'sintomas' => 'dolor de cabeza', 'diagnostico' => 'dolor de cabeza', 'notas_clinicas' => null, 'examen' => '128', 'fecha_tratamiento' => null, 'created_at' => '2026-09-19 06:21:20', 'updated_at' => '2026-09-19 06:21:20'],
             ['id' => 36, 'cita_id' => 89, 'doctor_id' => 28, 'paciente_id' => 109, 'motivo' => 'dolor', 'sintomas' => 'dolor de cabeza', 'diagnostico' => 'dolores de estrés', 'notas_clinicas' => 'ninguna', 'examen' => 'precion 300', 'fecha_tratamiento' => null, 'created_at' => '2026-10-10 07:38:31', 'updated_at' => '2026-10-10 07:38:31'],
+            ['id' => 37, 'cita_id' => 95, 'doctor_id' => 28, 'paciente_id' => 107, 'motivo' => '222', 'sintomas' => '22', 'diagnostico' => '22', 'notas_clinicas' => '222', 'examen' => '2222', 'fecha_tratamiento' => null, 'created_at' => '2026-12-01 23:45:36', 'updated_at' => '2026-12-01 23:45:36'],
         ];
 
         foreach (array_chunk($rows, 50) as $chunk) {
