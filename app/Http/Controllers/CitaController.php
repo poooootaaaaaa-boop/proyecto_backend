@@ -251,4 +251,33 @@ public function citasPasadas($paciente_id)
 
     return response()->json($citas);
 }
+
+// Obtener todas las citas del día actual
+public function citasHoy()
+{
+    $hoy = Carbon::today();
+
+    $citas = Cita::with([
+        'paciente.usuario:id,nombre',
+        'doctor.usuario:id,nombre'
+    ])
+    ->whereDate('fecha_fin', $hoy)
+    ->orderBy('fecha_fin', 'asc')
+    ->get([
+        'id',
+        'doctor_id',
+        'paciente_id',
+        'clinica_id',
+        'fecha_inicio',
+        'fecha_fin',
+        'estado',
+        'motivo'
+    ]);
+
+    return response()->json([
+        'fecha' => $hoy->format('Y-m-d'),
+        'total' => $citas->count(),
+        'citas' => $citas
+    ]);
+}
 }

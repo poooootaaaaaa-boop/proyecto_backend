@@ -292,7 +292,7 @@ Route::get('/consulta/paciente/{id}/ultima', [ConsultaController::class, 'ultima
 
 Route::get('/citas/paciente/{id}/futuras', [CitaController::class, 'citasFuturas']);
 Route::get('/citas/paciente/{id}/pasadas', [CitaController::class, 'citasPasadas']);
-
+Route::get('/citas/hoy', [CitaController::class, 'citasHoy']);
 Route::get('/paciente/doctores/{usuarioId}', [CitaController::class, 'getDoctores']);
 Route::get('/paciente/doctor/{usuario_id}', [CitaController::class, 'obtenerDoctorPaciente']);
 Route::get('/citas/paciente/{paciente_id}', [CitaController::class, 'citasDelDoctorPorPaciente']);

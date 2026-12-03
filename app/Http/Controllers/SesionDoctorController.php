@@ -10,8 +10,25 @@ use Illuminate\Support\Facades\DB;
 class SesionDoctorController extends Controller
 {
     /**
+     * Relaciones que se cargan para presentar una sesión.
+     */
+    private static function relaciones(): array
+    {
+        return [
+            'usuario:id,nombre,correo,foto_url',
+            'doctor:id,usuario_id,especialidad_id',
+            'doctor.especialidad:id,nombre',
+            'doctor.consultorios.consultorio',
+            'doctor.horarios.consultorio',
+        ];
+    }
+
+    /**
      * Registrar el inicio de sesión de un doctor.
-     * Se llama desde AuthController después de reconocer el rostro.
+     * Llamar desde AuthController tanto en el login normal
+     * como en el login por reconocimiento facial.
+     *
+     * $accessToken es el resultado de $usuario->createToken(...)
      */
     public static function registrarInicio(
         Usuario $usuario,
@@ -22,12 +39,46 @@ class SesionDoctorController extends Controller
             return;
         }
 
+        // Cerrar sesiones que hayan quedado activas (por ejemplo, si no hicieron logout)
+        SesionDoctor::where('usuario_id', $usuario->id)
+            ->where('estado', 'activa')
+            ->update([
+                'fin_sesion' => now(),
+                'estado' => 'cerrada',
+            ]);
+
         SesionDoctor::create([
             'usuario_id' => $usuario->id,
             'token_id' => $accessToken->accessToken->id,
             'inicio_sesion' => now(),
             'fin_sesion' => null,
             'estado' => 'activa',
+        ]);
+    }
+
+    /**
+     * Registrar el cierre de sesión de un doctor.
+     * Llamar desde AuthController en el logout, antes de borrar el token.
+     *
+     * $tokenId es opcional: si se manda, cierra solo la sesión de ese token;
+     * si no, cierra todas las sesiones activas del usuario.
+     */
+    public static function registrarFin(Usuario $usuario, $tokenId = null): void
+    {
+        if ((int) $usuario->rol_id !== 3) {
+            return;
+        }
+
+        $consulta = SesionDoctor::where('usuario_id', $usuario->id)
+            ->where('estado', 'activa');
+
+        if ($tokenId !== null) {
+            $consulta->where('token_id', $tokenId);
+        }
+
+        $consulta->update([
+            'fin_sesion' => now(),
+            'estado' => 'cerrada',
         ]);
     }
 
@@ -47,13 +98,7 @@ class SesionDoctorController extends Controller
 
         $consulta = SesionDoctor::query()
             ->filtrar($filtros)
-            ->with([
-                'usuario:id,nombre,correo,foto_url',
-                'doctor:id,usuario_id,especialidad_id',
-                'doctor.especialidad:id,nombre',
-                'doctor.consultorios.consultorio',
-                'doctor.horarios.consultorio',
-            ]);
+            ->with(self::relaciones());
 
         $estadisticas = $this->estadisticas(clone $consulta);
         $pagina = $consulta
@@ -77,6 +122,26 @@ class SesionDoctorController extends Controller
                 'per_page' => $pagina->perPage(),
                 'total' => $pagina->total(),
             ],
+        ]);
+    }
+
+    /**
+     * Sesiones activas en este momento, sin filtros de fecha ni paginación.
+     * Pensado para el croquis de consultorios.
+     * GET /api/sesiones-doctores/activas
+     */
+    public function activas()
+    {
+        $sesiones = SesionDoctor::query()
+            ->where('estado', 'activa')
+            ->with(self::relaciones())
+            ->orderByDesc('inicio_sesion')
+            ->get()
+            ->map(fn (SesionDoctor $sesion) => $this->presentar($sesion))
+            ->values();
+
+        return response()->json([
+            'sesiones' => $sesiones,
         ]);
     }
 

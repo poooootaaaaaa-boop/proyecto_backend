@@ -75,7 +75,7 @@ if ($planFreemium) {
 
             //  ROLES
 
-//  2 = DOCTOR
+//  3 = DOCTOR
 if ($request->rol_id == 3) {
 
     // MANEJO DE ESPECIALIDAD (AQUÍ VA)
@@ -100,7 +100,7 @@ if ($request->rol_id == 3) {
     ]);
 }
 
-            //  3 = CLINICA / FARMACIA
+            //  4 = CLINICA / FARMACIA
             if ($request->rol_id == 4) {
 
                 $clinica = Clinica::create([
@@ -194,7 +194,15 @@ if ($request->rol_id == 3) {
         $usuario->tokens()->delete();
 
         // Crear nuevo token
-        $token = $usuario->createToken('token')->plainTextToken;
+        $accessToken = $usuario->createToken('token');
+
+        // Guardar entrada si el usuario es doctor (login normal)
+        SesionDoctorController::registrarInicio(
+            $usuario,
+            $accessToken
+        );
+
+        $token = $accessToken->plainTextToken;
 
   return response()->json([
     'mensaje' => 'Login exitoso',
@@ -405,16 +413,8 @@ public function logout(Request $request)
     $tokenActual = $usuario->currentAccessToken();
 
     if ($tokenActual) {
-        // Cerrar el registro de esta sesión facial
-        if ((int) $usuario->rol_id === 3) {
-            SesionDoctor::where('usuario_id', $usuario->id)
-                ->where('token_id', $tokenActual->id)
-                ->whereNull('fin_sesion')
-                ->update([
-                    'fin_sesion' => now(),
-                    'estado' => 'cerrada',
-                ]);
-        }
+        // Cerrar el registro de esta sesión (login normal o facial)
+        SesionDoctorController::registrarFin($usuario, $tokenActual->id);
 
         // Conservar el cierre de sesión de Sanctum
         $tokenActual->delete();
@@ -430,7 +430,12 @@ public function logout(Request $request)
     // LOGOUT ALL (opcional PRO)
     public function logoutAll(Request $request)
     {
-        $request->user()->tokens()->delete();
+        $usuario = $request->user();
+
+        // Cerrar todas las sesiones activas del doctor
+        SesionDoctorController::registrarFin($usuario);
+
+        $usuario->tokens()->delete();
 
         return response()->json([
             'mensaje' => 'Todas las sesiones cerradas'
