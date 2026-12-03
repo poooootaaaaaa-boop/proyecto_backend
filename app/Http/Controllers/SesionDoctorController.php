@@ -145,23 +145,27 @@ class SesionDoctorController extends Controller
         ]);
     }
 
-    private function estadisticas($consulta): array
-    {
-        $promedio = DB::table('sesiones_doctores')
-            ->whereIn('id', (clone $consulta)->select('sesiones_doctores.id'))
-            ->whereNotNull('fin_sesion')
-            ->avg(DB::raw('TIMESTAMPDIFF(SECOND, inicio_sesion, fin_sesion)'));
+ private function estadisticas($consulta): array
+{
+    $segundos = null;
 
-        $segundos = $promedio === null ? null : (int) round((float) $promedio);
+    $duraciones = (clone $consulta)
+        ->whereNotNull('fin_sesion')
+        ->get(['inicio_sesion', 'fin_sesion'])
+        ->map(fn ($s) => abs($s->inicio_sesion->diffInSeconds($s->fin_sesion)));
 
-        return [
-            'total' => (clone $consulta)->count(),
-            'activas' => (clone $consulta)->where('estado', 'activa')->count(),
-            'cerradas' => (clone $consulta)->where('estado', 'cerrada')->count(),
-            'duracion_promedio_segundos' => $segundos,
-            'duracion_promedio' => $this->formatearDuracion($segundos),
-        ];
+    if ($duraciones->isNotEmpty()) {
+        $segundos = (int) round($duraciones->avg());
     }
+
+    return [
+        'total' => (clone $consulta)->count(),
+        'activas' => (clone $consulta)->where('estado', 'activa')->count(),
+        'cerradas' => (clone $consulta)->where('estado', 'cerrada')->count(),
+        'duracion_promedio_segundos' => $segundos,
+        'duracion_promedio' => $this->formatearDuracion($segundos),
+    ];
+}
 
     private function presentar(SesionDoctor $sesion): array
     {
